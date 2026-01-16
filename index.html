@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김신 자기소개</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero__content">
+            <div class="hero__topbar">
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="테마 전환">
+                    <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
+                    <span class="theme-toggle__text">다크</span>
+                </button>
+            </div>
+        <p class="hero__eyebrow">SSAFY 15기 • 7반 김신</p>
+            <h1 class="hero__title">반가워요, 김신입니다!</h1>
+            <p class="hero__subtitle">밥 같이 먹고, 스터디도 같이 하고, 종종 수다도 나누는 그런 친구가 되고 싶어요.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="card" id="intro">
+            <h2>소개</h2>
+            <p>안녕하세요 27살 김신입니다. 짧으면서도 긴 한학기 함께 즐겁게 지내요~</p>
+        </section>
+
+        <section class="card" id="basics">
+            <h2>기본 정보</h2>
+            <div class="info-grid">
+                <div>
+                    <p class="label">이름</p>
+                    <p class="value">김신</p>
+                </div>
+                <div>
+                    <p class="label">거주지</p>
+                    <p class="value">서울, Korea</p>
+                </div>
+                <div>
+                    <p class="label">연락처</p>
+                    <p class="value">hanmo2000110@gmail.com</p>
+                </div>
+                <div>
+                    <p class="label">요즘 빠져있는 것</p>
+                    <p class="value"> 싸피 </p>
+                </div>
+                <div>
+                    <p class="label">MBTI</p>
+                    <p class="value"> INTP </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card card--highlight" id="interests">
+            <h2>관심사</h2>
+            <ul>
+                <li>친구들이 하자는거 같이 하는거 좋아합니다</li>
+                <li>얉고 넓은 관심사 좋아합니다</li>
+                <li>외출했다 집에 돌아오는걸 좋아합니다</li>
+            </ul>
+        </section>
+
+        <section class="card" id="goals">   
+            <h2>목표</h2>
+            <ul>
+                <li>반 동료?들과 즐겁게 한학기 보내기</li>
+                <li>알고리즘 스터디 열심히 해서 B형 따기</li>
+                <li>취업 성공하기</li>
+            </ul>
+        </section>
+    </main>
+        <script>
+            (function() {
+                const root = document.documentElement;
+                const body = document.body;
+                const toggle = document.getElementById('themeToggle');
+                const icon = toggle.querySelector('.theme-toggle__icon');
+                const text = toggle.querySelector('.theme-toggle__text');
+                const saved = localStorage.getItem('theme');
+                if (saved === 'light') {
+                    root.setAttribute('data-theme', 'light');
+                    body.setAttribute('data-theme', 'light');
+                    icon.textContent = '☀️';
+                    text.textContent = '라이트';
+                }
+                toggle.addEventListener('click', () => {
+                    const isLight = root.getAttribute('data-theme') === 'light';
+                    const next = isLight ? 'dark' : 'light';
+                    root.setAttribute('data-theme', next);
+                    body.setAttribute('data-theme', next);
+                    localStorage.setItem('theme', next);
+                    if (next === 'light') {
+                        icon.textContent = '☀️';
+                        text.textContent = '라이트';
+                    } else {
+                        icon.textContent = '🌙';
+                        text.textContent = '다크';
+                    }
+                });
+            })();
+        </script>
+</body>
+</html>
